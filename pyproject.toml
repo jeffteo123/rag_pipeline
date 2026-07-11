@@ -1,0 +1,42 @@
+[project]
+name = "rag-pipeline"
+version = "0.1.0"
+description = "Medallion-architecture RAG pipeline for financial PDFs (LangChain + LangGraph + LangSmith + Ollama)"
+readme = "README.md"
+authors = [
+    { name = "jeffteo123", email = "jeffteo94@outlook.sg" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    # LangChain ecosystem
+    "langchain>=0.3.20",
+    "langchain-core>=0.3.40",
+    "langchain-community>=0.3.19",
+    "langchain-text-splitters>=0.3.6",
+    "langchain-ollama>=0.2.3",
+    "langchain-chroma>=0.2.2",
+    "langgraph>=0.3.5",
+    "langsmith>=0.3.10",
+    # PDF parsing
+    "pypdf>=5.3.0",
+    # API layer
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.34.0",
+    "python-multipart>=0.0.20",
+    "sse-starlette>=2.2.1",
+    "httpx>=0.28.1",
+    # Config / utils
+    "pydantic-settings>=2.8.0",
+    "python-dotenv>=1.0.1",
+]
+
+[project.scripts]
+rag-ingest = "rag_pipeline.cli:main"
+rag-api = "rag_pipeline.api.main:run"
+
+[build-system]
+requires = ["uv_build>=0.11.2,<0.12.0"]
+build-backend = "uv_build"
+
+[tool.uv]
+package = true
